@@ -34,9 +34,15 @@ jobs:
           mkdir -p dist
           unzip -q la-carte-qui-parle-site-final.zip -d dist
           rm -f dist/la-carte-qui-parle-site-final.zip
-          if [ -d overlay/site ]; then cp -R overlay/site/. dist/site/; elif [ -d overlay ]; then cp -R overlay/. dist/site/; fi
-          if [ -d models ]; then mkdir -p dist/site/models && cp -R models/. dist/site/models/; fi
-          test -f dist/site/index.html
+          echo OVERLAY_FILES
+          find overlay -maxdepth 5 -type f | sort | head -40
+          mkdir -p dist/site/assets/img/showcase dist/site/models
+          cp -fv overlay/site/index.html dist/site/index.html
+          cp -fv overlay/site/carte.css dist/site/carte.css
+          cp -fv overlay/site/carte.js dist/site/carte.js
+          cp -fv overlay/site/assets/img/showcase/*.webp dist/site/assets/img/showcase/
+          cp -fv models/*.glb dist/site/models/
+          test -s dist/site/index.html
           test -f dist/site/vendor/model-viewer.min.js
       - name: Configurer Pages
         uses: actions/configure-pages@v5
