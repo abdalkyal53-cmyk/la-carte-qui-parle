@@ -241,11 +241,6 @@ body.selection-visible .toast{bottom:calc(250px + env(safe-area-inset-bottom))}
   .selection-bar .btn{padding-left:12px;padding-right:12px;font-size:.65rem}
 }
 @media (max-width:350px){.nav-tab{padding-left:5px!important;padding-right:5px!important;font-size:.58rem}.brand-text{font-size:.98rem}.header-inner{padding:0 10px;gap:4px}}
-@media (min-width:900px){
-  body{padding-bottom:0}
-  .site-footer{padding-bottom:70px}
-  .selection-bar{bottom:28px}
-  body.selection-visible .fab-wrap{bottom:110px}
-  .viewer-sheet{border-radius:30px!important}
-}
+body.has-selection .fab-wrap{bottom:calc(178px + env(safe-area-inset-bottom))}
+@media (min-width:900px){.viewer-sheet{border-radius:30px!important}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
