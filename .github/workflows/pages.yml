@@ -36,7 +36,9 @@ jobs:
           rm -f dist/la-carte-qui-parle-site-final.zip
           echo OVERLAY_FILES
           find overlay -maxdepth 5 -type f | sort | head -40
-          mkdir -p dist/site/assets/img/showcase dist/site/models
+          mkdir -p dist/site/assets/img/showcase dist/site/models dist/site/vendor
+          cp -Rfv overlay/assets/. dist/site/assets/
+          cp -Rfv overlay/vendor/. dist/site/vendor/
           cp -fv overlay/site/index.html dist/site/index.html
           cp -fv overlay/site/carte.css dist/site/carte.css
           cp -fv overlay/site/carte.js dist/site/carte.js
