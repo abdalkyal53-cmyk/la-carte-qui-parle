@@ -1,0 +1,44 @@
+name: Publier l'apercu GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'la-carte-qui-parle-site-final.zip'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Recuperer le depot
+        uses: actions/checkout@v4
+      - name: Preparer le site
+        run: |
+          rm -rf dist
+          mkdir -p dist
+          unzip -q la-carte-qui-parle-site-final.zip -d dist
+          rm -f dist/la-carte-qui-parle-site-final.zip
+          test -f dist/site/index.html
+      - name: Configurer Pages
+        uses: actions/configure-pages@v5
+      - name: Envoyer l'artefact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/site
+      - name: Deployer sur GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
