@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>La Carte qui Parle — Votre menu a une voix</title>
+  <meta name="description" content="La Carte qui Parle transforme votre carte de restaurant en menu vocal. Un QR code, six langues, une expérience élégante pour vos clients. 200 € une seule fois, sans abonnement.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="La Carte qui Parle — Votre menu a une voix">
+  <meta property="og:description" content="Un QR code. Six langues. Une voix qui accompagne chaque table.">
+  <link rel="icon" href="assets/logo-v2.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="carte.css?v=15">
+  <script src="carte.js?v=15" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="#accueil" aria-label="La Carte qui Parle, accueil">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 15v4M10 10v14M15 7v20M20 11v12M25 14v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="15" cy="27" r="1.6" fill="currentColor"/></svg>
+        <span class="brand-text">La Carte <em>qui Parle</em></span>
+      </a>
+      <div class="header-actions">
+        <button class="icon-btn" id="searchToggle" type="button" aria-label="Rechercher" aria-expanded="false" aria-controls="searchPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+        <button class="lang-toggle" id="langToggle" type="button" aria-label="Choisir la langue de la démo" aria-expanded="false" aria-controls="langMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.1 3 14.9 0 18M12 3c-3 3.1-3 14.9 0 18"/></svg><span id="langToggleLabel">FR</span></button>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Changer de thème"><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.7 8.7 0 1 0 10.7 10.7Z"/></svg></button>
+      </div>
+      <div class="lang-menu" id="langMenu" hidden>
+        <button type="button" data-lang="fr" class="is-active">Français</button>
+        <button type="button" data-lang="en">English</button>
+        <button type="button" data-lang="es">Español</button>
+        <button type="button" data-lang="de">Deutsch</button>
+        <button type="button" data-lang="it">Italiano</button>
+        <button type="button" data-lang="ar" lang="ar">العربية</button>
+      </div>
+      <div class="search-panel" id="searchPanel" hidden>
+        <div class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="searchInput" type="search" placeholder="Rechercher un plat, une question…" autocomplete="off" aria-label="Rechercher dans le site"><button type="button" id="searchClose" aria-label="Fermer la recherche">×</button></div>
+        <ul class="search-results" id="searchResults"></ul>
+      </div>
+    </div>
+  </header>
+
+  <nav class="liquid-nav" id="liquidNav" aria-label="Navigation principale">
+    <div class="nav-inner" id="navInner">
+      <span class="nav-blob" id="navBlob" aria-hidden="true"></span>
+      <a class="nav-tab is-active" href="#accueil" data-nav="accueil">Accueil</a>
+      <a class="nav-tab" href="#demo" data-nav="demo">Démo</a>
+      <a class="nav-tab" href="#prix" data-nav="prix">Prix</a>
+      <a class="nav-tab" href="#contact" data-nav="contact">Contact</a>
+    </div>
+  </nav>
+
+  <main id="contenu" tabindex="-1">
+    <section class="section hero" id="accueil">
+      <div class="hero-copy">
+        <p class="hero-line">Le menu qui se raconte.</p>
+        <h1>Votre menu a une voix.</h1>
+        <p class="hero-sub">Un QR code à table. Six langues. Une expérience qui accompagne chaque client, du premier regard au dernier choix.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#demo">Écouter la démo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7L8 5Z" fill="currentColor" stroke="none"/></svg></a>
+          <a class="btn btn-line" href="#contact">Demander une démo</a>
+        </div>
+        <p class="hero-note">Sans application. Sans abonnement. Vos clients scanent et écoutent.</p>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="gold-halo"></div>
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <img class="phone-img" src="assets/img/risotto.webp" width="1200" height="800" alt="">
+            <div class="phone-ui"><span class="phone-resto">Le Petit Comptoir</span><strong>Risotto aux champignons des bois</strong><span class="phone-price">17 €</span><div class="phone-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="phone-listen"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7L8 5Z" fill="currentColor"/></svg>Écouter le plat</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section steps" id="fonctionnement">
+      <div class="section-head"><h2>Le service, en trois gestes.</h2><p>La technologie est derrière. Pour votre client, tout tient dans le geste le plus simple : scanner.</p></div>
+      <div class="steps-list">
+        <article class="step"><span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 8h3v3H8zM14 8h2v2h-2zM8 14h2v2H8zM14 14h2v2h-2z"/></svg></span><div><h3>Le client scanne</h3><p>Le QR code est posé sur la table. La carte s’ouvre immédiatement dans son navigateur, sans téléchargement.</p></div></article>
+        <article class="step step-offset"><span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4Z"/><path d="M16 9c1 .9 1.6 1.9 1.6 3s-.6 2.1-1.6 3M18.8 6.5c1.7 1.6 2.7 3.4 2.7 5.5s-1 3.9-2.7 5.5"/></svg></span><div><h3>La carte répond</h3><p>Le client choisit un plat ou pose une question. Une voix naturelle lui répond dans sa langue, avec le texte qui se met en surbrillance.</p></div></article>
+        <article class="step"><span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9.2 17 19 7"/></svg></span><div><h3>Il choisit sereinement</h3><p>Ingrédients, allergènes, conseils : chacun décide à son rythme, sans attendre que la salle soit disponible.</p></div></article>
+      </div>
+    </section>
+
+    <section class="section demo-section" id="demo">
+      <div class="section-head"><h2>Écoutez Le Petit Comptoir.</h2><p>Un restaurant fictif pour essayer la carte : changez de langue, réglez la vitesse, posez une question.</p></div>
+      <div class="demo-card" id="demoCard">
+        <div class="demo-top">
+          <div class="lang-pills" role="group" aria-label="Langue de la démonstration">
+            <button type="button" class="lang-pill is-active" data-lang="fr">Français</button><button type="button" class="lang-pill" data-lang="en">English</button><button type="button" class="lang-pill" data-lang="es">Español</button><button type="button" class="lang-pill" data-lang="de">Deutsch</button><button type="button" class="lang-pill" data-lang="it">Italiano</button><button type="button" class="lang-pill" data-lang="ar" lang="ar">العربية</button>
+          </div>
+        </div>
+        <div class="player-row">
+          <button class="play-btn" id="demoPlay" type="button" aria-label="Écouter le message d'accueil"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7L8 5Z" fill="currentColor"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></button>
+          <div class="wave" id="demoWave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <button class="speed-btn" id="speedBtn" type="button" aria-label="Vitesse de lecture">1×</button>
+        </div>
+        <p class="demo-status" id="demoStatus" role="status" aria-live="polite">Prêt à écouter.</p>
+        <p class="transcript" id="demoTranscript" lang="fr">Touchez « Écouter » pour entendre la carte.</p>
+        <div class="demo-actions" role="group" aria-label="Questions à poser">
+          <button type="button" class="ask" data-ask="reco">Que conseillez-vous ?</button><button type="button" class="ask" data-ask="veg">Végétarien</button><button type="button" class="ask" data-ask="dessert">Dessert</button><button type="button" class="ask" data-ask="gluten">Sans gluten</button><button type="button" class="ask" data-ask="budget">Petit budget</button>
+        </div>
+        <p class="voice-credit">Voix ElevenLabs · <span id="voiceLangName">Français</span> · <span id="voiceMode">audio de démonstration</span></p>
+      </div>
+    </section>
+
+    <section class="section menu-section" id="carte">
+      <div class="section-head"><h2>La carte, en images et en voix.</h2><p>Huit plats de démonstration. Filtrez selon vos envies, écoutez chaque fiche et composez votre sélection.</p></div>
+      <div class="filters" aria-label="Filtres de la carte">
+        <div class="filter-cats" role="group" aria-label="Catégorie"><button type="button" class="filter-chip is-active" data-category="Tout">Tout</button><button type="button" class="filter-chip" data-category="Entrées">Entrées</button><button type="button" class="filter-chip" data-category="Plats">Plats</button><button type="button" class="filter-chip" data-category="Desserts">Desserts</button><button type="button" class="filter-chip" data-category="Boissons">Boissons</button></div>
+        <div class="filter-selects">
+          <label>Budget<select id="priceFilter"><option value="all">Tous les prix</option><option value="under15">Moins de 15 €</option><option value="15to20">15 € à 20 €</option><option value="over20">Plus de 20 €</option></select></label>
+          <label>Régime<select id="dietFilter"><option value="all">Tous</option><option value="Végétarien">Végétarien</option><option value="Vegan">Vegan</option><option value="Sans gluten">Sans gluten</option></select></label>
+          <label>Allergène<select id="allergenFilter"><option value="none">Aucun à exclure</option><option value="Gluten">Sans gluten</option><option value="Lactose">Sans lactose</option><option value="Œuf">Sans œuf</option><option value="Fruits à coque">Sans fruits à coque</option><option value="Poisson">Sans poisson</option></select></label>
+        </div>
+        <p class="filter-count" id="filterCount">8 plats</p>
+      </div>
+      <div class="menu-browser">
+        <div class="dish-list" id="dishList" role="listbox" aria-label="Plats de la carte"></div>
+        <article class="dish-detail" id="dishDetail" aria-live="polite"></article>
+      </div>
+      <div class="selection-bar" id="selectionBar" hidden><div><span id="selectionCount">0 plat</span><strong id="selectionTotal">0 €</strong></div><button type="button" class="btn btn-gold btn-small" id="openSelection">Voir ma sélection</button></div>
+    </section>
+
+    <section class="section benefits" id="avantages">
+      <div class="section-head"><h2>Pensé pour la salle. Utile pour la caisse.</h2></div>
+      <div class="benefit-grid">
+        <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4zM8 20h8M12 16v4"/></svg><h3>Une table qui comprend</h3><p>Vos clients étrangers accèdent à la carte dans leur langue, sans traduction approximative ni temps d’attente.</p></article>
+        <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6zM15 3v4h4M9 12h6M9 16h4"/></svg><h3>Moins de répétitions</h3><p>Les questions sur les ingrédients, les allergènes ou le plat du jour trouvent une réponse claire à chaque table.</p></article>
+        <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.7-7 10-7 10Z"/></svg><h3>Une expérience dont on parle</h3><p>Un menu qui parle crée un moment mémorable. Une raison simple de partager le restaurant et d’y revenir.</p></article>
+        <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v12H4zM8 7V5h8v2M8 12h8M8 15h5"/></svg><h3>Vous gardez la main</h3><p>Prix, plats, disponibilités : l’espace propriétaire permet de tenir la carte à jour en quelques secondes.</p></article>
+      </div>
+    </section>
+
+    <section class="section pricing" id="prix">
+      <div class="pricing-copy"><h2>Un seul prix. Clair, net, définitif.</h2><p>Votre carte vocale est installée, reliée à votre QR code et prête pour vos tables. Vous payez une fois. Il n’y a pas de petite ligne mensuelle.</p><ul class="included"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.5L19 7"/></svg>Mise en place de votre carte vocale</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.5L19 7"/></svg>QR code prêt à poser sur les tables</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.5L19 7"/></svg>Voix ElevenLabs naturelle en six langues</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.5L19 7"/></svg>Espace propriétaire pour modifier votre carte</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.5L19 7"/></svg>Sans abonnement et sans frais cachés</li></ul></div>
+      <div class="price-card"><span class="price-label">La formule complète</span><div class="big-price"><span>200</span><sup>€</sup></div><p>Paiement unique</p><a class="btn btn-gold btn-full" href="#contact">Demander ma démo</a><small>Nous répondons personnellement sous 24 h ouvrées.</small></div>
+    </section>
+
+    <section class="section personalize" id="personnaliser">
+      <div class="section-head"><h2>Voyez votre nom sur la carte.</h2><p>Tapez le nom de votre restaurant : l’aperçu se met à jour instantanément.</p></div>
+      <div class="personalize-grid">
+        <div class="personalize-form"><label for="restoName">Nom du restaurant</label><input id="restoName" type="text" maxlength="34" value="Le Petit Comptoir" placeholder="Ex. La Table d’Élise"><label for="dishName">Nom d’un plat</label><input id="dishName" type="text" maxlength="46" value="Risotto aux champignons des bois" placeholder="Ex. Filet de bar grillé"><p class="micro">Aperçu local uniquement : rien n’est publié sans votre accord.</p></div>
+        <div class="preview-card" aria-live="polite"><div class="preview-glow"></div><span class="preview-brand" id="previewResto">Le Petit Comptoir</span><h3 id="previewDish">Risotto aux champignons des bois</h3><p class="preview-price">17 €</p><div class="preview-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="preview-cta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7L8 5Z" fill="currentColor"/></svg>Écouter ce plat</span></div>
+      </div>
+    </section>
+
+    <section class="section a-voir" id="a-voir">
+      <div class="section-head"><h2>Regardez ce que vous pourriez avoir.</h2></div>
+      <p class="a-voir-lede">Sept plats réels, détourés et présentés sous leur meilleur angle. Touchez et inclinez chaque assiette du doigt.</p><div class="a-voir-rail" role="list">
+        <figure class="a-voir-item" role="listitem"><div class="a-voir-card"><img src="assets/img/showcase/burrata_salade.webp" alt="Burrata, tomates et pesto" loading="lazy" decoding="async"><figcaption>Burrata, tomates &amp; pesto<span>Entrée</span></figcaption></div></figure>
+        <figure class="a-voir-item" role="listitem"><div class="a-voir-card"><img src="assets/img/showcase/boeuf_grille.webp" alt="Bœuf grillé, brocolini et patate douce" loading="lazy" decoding="async"><figcaption>Bœuf grillé, brocolini &amp; patate douce<span>Plat</span></figcaption></div></figure>
+        <figure class="a-voir-item" role="listitem"><div class="a-voir-card"><img src="assets/img/showcase/croissants_garnis.webp" alt="Croissants garnis" loading="lazy" decoding="async"><figcaption>Croissants garnis<span>Douceur</span></figcaption></div></figure>
+        <figure class="a-voir-item" role="listitem"><div class="a-voir-card"><img src="assets/img/showcase/matcha_glace.webp" alt="Matcha glacé" loading="lazy" decoding="async"><figcaption>Matcha glacé<span>Boisson</span></figcaption></div></figure>
+        <figure class="a-voir-item" role="listitem"><div class="a-voir-card"><img src="assets/img/showcase/millefeuille_fraises.webp" alt="Mille-feuille aux fraises" loading="lazy" decoding="async"><figcaption>Mille-feuille aux fraises<span>Dessert</span></figcaption></div></figure>
+        <figure class="a-voir-item" role="listitem"><div class="a-voir-card"><img src="assets/img/showcase/volaille_champignons.webp" alt="Volaille aux champignons" loading="lazy" decoding="async"><figcaption>Volaille aux champignons<span>Plat</span></figcaption></div></figure>
+        <figure class="a-voir-item" role="listitem"><div class="a-voir-card"><img src="assets/img/showcase/brownie_glace.webp" alt="Brownie et glace vanille" loading="lazy" decoding="async"><figcaption>Brownie &amp; glace vanille<span>Dessert</span></figcaption></div></figure>
+      </div>
+      <p class="a-voir-note">Photos réelles · fond transparent · qualité originale</p>
+    </section>
+
+    <section class="section faq" id="faq">
+      <div class="section-head"><h2>Questions fréquentes</h2></div>
+      <div class="faq-list">
+        <details><summary>Comment fonctionne La Carte qui Parle ?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Vos clients scannent le QR code posé sur la table. La carte s’ouvre dans leur téléphone : ils touchent un plat ou une question, et une voix ElevenLabs leur répond dans la langue choisie.</p></details>
+        <details><summary>Faut-il télécharger une application ?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Non. Tout se passe dans le navigateur du téléphone. Aucune installation n’est demandée à vos clients.</p></details>
+        <details><summary>En combien de langues la carte peut-elle parler ?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>La démonstration est disponible en français, anglais, espagnol, allemand, italien et arabe. L’arabe s’affiche de droite à gauche.</p></details>
+        <details><summary>Quel est le prix ?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>200 € en une seule fois. Ni abonnement, ni frais mensuels, ni commission sur les plats.</p></details>
+        <details><summary>Puis-je modifier ma carte moi-même ?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Oui. L’espace propriétaire permet de modifier les plats, les prix, les descriptions, les allergènes et le lien de votre QR code. Les demandes reçues y sont aussi regroupées.</p></details>
+        <details><summary>La voix est-elle naturelle ?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>La démonstration utilise les voix ElevenLabs. Vous pouvez les écouter plus haut, dans chacune des six langues, avant de demander votre carte.</p></details>
+        <details><summary>Comment demander ma carte ?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Remplissez le formulaire avec le nom de votre restaurant, votre ville, votre téléphone et votre e-mail. Vous pouvez aussi nous écrire directement sur WhatsApp.</p></details>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="section-head"><h2>Parlons de votre carte.</h2><p>Laissez vos coordonnées : nous revenons vers vous personnellement pour préparer votre démo.</p></div>
+      <div class="contact-grid">
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="field"><label for="restaurant">Nom du restaurant</label><input id="restaurant" name="restaurant" type="text" autocomplete="organization" required><small class="error" data-error-for="restaurant"></small></div>
+          <div class="field"><label for="ville">Ville</label><input id="ville" name="ville" type="text" autocomplete="address-level2" required><small class="error" data-error-for="ville"></small></div>
+          <div class="field"><label for="telephone">Téléphone</label><input id="telephone" name="telephone" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78" required><small class="error" data-error-for="telephone"></small></div>
+          <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" placeholder="vous@restaurant.fr" required><small class="error" data-error-for="email"></small></div>
+          <div class="field"><label for="message">Un mot sur votre projet <span>(facultatif)</span></label><textarea id="message" name="message" rows="3" maxlength="800"></textarea></div>
+          <div class="hp-field" aria-hidden="true"><label for="siteweb">Ne pas remplir</label><input id="siteweb" name="siteweb" type="text" tabindex="-1" autocomplete="off"></div>
+          <label class="consent"><input id="consent" name="consent" type="checkbox" required><span>J’accepte que mes coordonnées soient utilisées pour être recontacté au sujet de La Carte qui Parle.</span></label><small class="error" data-error-for="consent"></small>
+          <button class="btn btn-gold btn-full" id="submitBtn" type="submit"><span class="btn-label">Envoyer ma demande</span><span class="spinner" aria-hidden="true"></span></button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+        <aside class="contact-side">
+          <h3>Directement au restaurant</h3>
+          <ul class="contact-list">
+            <li><div><span>WhatsApp</span><a href="https://wa.me/33662520005?text=Bonjour%2C%20je%20souhaite%20une%20d%C3%A9mo%20de%20La%20Carte%20qui%20Parle." target="_blank" rel="noopener">06 62 52 00 05</a></div><button type="button" class="copy-btn" data-copy="+33662520005">Copier</button></li>
+            <li><div><span>Téléphone</span><a href="tel:+33662520005">06 62 52 00 05</a></div><button type="button" class="copy-btn" data-copy="+33662520005">Copier</button></li>
+            <li><div><span>E-mail</span><a href="mailto:webpro.deviss@gmail.com">webpro.deviss@gmail.com</a></div><button type="button" class="copy-btn" data-copy="webpro.deviss@gmail.com">Copier</button></li>
+          </ul>
+          <a class="btn btn-wa" href="https://wa.me/33662520005?text=Bonjour%2C%20je%20souhaite%20une%20d%C3%A9mo%20de%20La%20Carte%20qui%20Parle." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.5-4.4-1.3l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z" fill="currentColor"/></svg>Écrire sur WhatsApp</a>
+          <div class="qr-box"><img src="assets/qr/demo-qr.svg" width="120" height="120" alt="QR code de la démo Le Petit Comptoir" loading="lazy"><div><strong>Tester sur votre téléphone</strong><p>Scannez le QR code de la démo.</p><a href="assets/qr/demo-qr.png" download="qr-demo-la-carte-qui-parle.png">Télécharger le QR code</a></div></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 15v4M10 10v14M15 7v20M20 11v12M25 14v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="15" cy="27" r="1.6" fill="currentColor"/></svg><span>La Carte <em>qui Parle</em></span></div>
+      <p>Le menu de restaurant qui accompagne chaque table.</p>
+      <nav class="footer-links" aria-label="Liens de pied de page"><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><button type="button" id="cookieSettings">Cookies</button><a href="proprietaire.html">Espace propriétaire</a><a href="menu-imprimable.html">Version imprimable</a></nav>
+      <p class="footer-small">Photos : Unsplash. Voix : ElevenLabs. Démonstration : restaurant fictif Le Petit Comptoir.</p>
+      <p class="footer-small">Dernière mise à jour : <time datetime="2027-01-01">1<sup>er</sup> janvier 2027</time>.</p>
+    </div>
+  </footer>
+
+  <div class="fab-wrap" id="fabWrap">
+    <div class="fab-actions" id="fabActions" hidden>
+      <a href="https://wa.me/33662520005?text=Bonjour%2C%20je%20souhaite%20une%20d%C3%A9mo%20de%20La%20Carte%20qui%20Parle." target="_blank" rel="noopener" aria-label="WhatsApp" data-tip="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.5-4.4-1.3l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z" fill="currentColor"/></svg></a>
+      <a href="tel:+33662520005" aria-label="Appeler" data-tip="Appeler"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2c1.1.4 2.3.6 3.6.6a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.2.2 2.4.6 3.6a1 1 0 0 1-.3 1l-2.2 2.2Z" fill="currentColor"/></svg></a>
+      <button type="button" id="fabTop" aria-label="Retour en haut" data-tip="En haut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button>
+    </div>
+    <button type="button" class="fab-main" id="fabMain" aria-label="Ouvrir les actions rapides" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  </div>
+
+  <div class="cookie-banner" id="cookieBanner" role="region" aria-label="Choix des cookies" hidden><p><strong>Mesure d’audience.</strong> Avec votre accord, nous enregistrons des statistiques anonymes pour savoir quels plats et quelles langues sont consultés. Rien n’est activé sans votre choix.</p><div class="cookie-actions"><button type="button" id="cookieAccept">Accepter</button><button type="button" id="cookieRefuse">Refuser</button></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal modal-viewer" id="view3d" role="dialog" aria-modal="true" aria-labelledby="view3dTitle" hidden><div class="modal-backdrop" data-close-modal></div><section class="modal-sheet viewer-sheet"><button type="button" class="modal-close" data-close-modal aria-label="Fermer">×</button><p class="modal-kicker">Visionneuse 3D · Le Petit Comptoir</p><h3 id="view3dTitle">Risotto aux champignons des bois</h3><div class="viewer-stage" id="stage3d" role="region" aria-label="Visionneuse 3D du plat"><span class="viewer-halo" aria-hidden="true"></span><div class="viewer-host" id="viewerHost"></div><div class="viewer-progress" id="viewerProgress" hidden><div class="viewer-progress-head"><span id="viewerProgressLabel">Préparation de la vue 3D…</span><span id="viewerProgressPct">0 %</span></div><div class="viewer-progress-track"><span id="viewerProgressBar"></span></div></div></div><div class="viewer-caption"><span class="viewer-hint" id="viewerHint">Rotation à 360° au doigt · pincez pour zoomer</span><span class="viewer-quality">Rendu studio HDR</span></div></section></div>
+  <div class="modal" id="selectionModal" role="dialog" aria-modal="true" aria-labelledby="selectionTitle" hidden><div class="modal-backdrop" data-close-modal></div><section class="modal-sheet"><button type="button" class="modal-close" data-close-modal aria-label="Fermer">×</button><p class="modal-kicker">Votre sélection</p><h3 id="selectionTitle">À montrer au serveur</h3><div class="selection-list" id="selectionList"></div><div class="selection-total"><span>Total</span><strong id="selectionModalTotal">0 €</strong></div></section></div>
+  <audio id="audioPlayer" preload="auto" playsinline></audio>
+</body>
+</html>
