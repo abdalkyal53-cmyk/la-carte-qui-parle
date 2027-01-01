@@ -43,6 +43,8 @@ jobs:
           cp -fv overlay/site/carte.css dist/site/carte.css
           cp -fv overlay/site/carte.js dist/site/carte.js
           cp -fv overlay/site/assets/img/showcase/*.webp dist/site/assets/img/showcase/
+          mkdir -p dist/site/assets/fonts
+          cp -fv overlay/site/assets/fonts/*.ttf dist/site/assets/fonts/
           cp -fv models/*.glb dist/site/models/
           test -s dist/site/index.html
           test -f dist/site/vendor/model-viewer.min.js
