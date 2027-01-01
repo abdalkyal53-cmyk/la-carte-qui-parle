@@ -1,16 +1,17 @@
 <!doctype html>
-<html lang="fr" data-theme="dark">
+<html lang="fr" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>La Carte qui Parle — Votre menu a une voix</title>
   <meta name="description" content="La Carte qui Parle transforme votre carte de restaurant en menu vocal. Un QR code, six langues, une expérience élégante pour vos clients. 200 € une seule fois, sans abonnement.">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#FAF8F4">
   <meta property="og:title" content="La Carte qui Parle — Votre menu a une voix">
   <meta property="og:description" content="Un QR code. Six langues. Une voix qui accompagne chaque table.">
   <link rel="icon" href="assets/logo-v2.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="carte.css?v=15">
-  <script src="carte.js?v=15" defer></script>
+  <link rel="preload" href="assets/fonts/jakarta-700.ttf" as="font" type="font/ttf" crossorigin><link rel="modulepreload" href="vendor/model-viewer.min.js">
+  <link rel="stylesheet" href="carte.css?v=20">
+  <script src="carte.js?v=20" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -47,6 +48,7 @@
       <span class="nav-blob" id="navBlob" aria-hidden="true"></span>
       <a class="nav-tab is-active" href="#accueil" data-nav="accueil">Accueil</a>
       <a class="nav-tab" href="#demo" data-nav="demo">Démo</a>
+      <a class="nav-tab" href="#carte" data-nav="carte">Carte</a>
       <a class="nav-tab" href="#prix" data-nav="prix">Prix</a>
       <a class="nav-tab" href="#contact" data-nav="contact">Contact</a>
     </div>
@@ -98,6 +100,11 @@
           <div class="wave" id="demoWave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <button class="speed-btn" id="speedBtn" type="button" aria-label="Vitesse de lecture">1×</button>
         </div>
+        <div class="audio-progress" id="audioProgress">
+          <span id="audioTime" class="audio-time">0:00</span>
+          <input type="range" id="audioSeek" class="audio-seek" min="0" max="100" value="0" step="0.1" aria-label="Position de lecture" disabled>
+          <span id="audioDuration" class="audio-time">0:00</span>
+        </div>
         <p class="demo-status" id="demoStatus" role="status" aria-live="polite">Prêt à écouter.</p>
         <p class="transcript" id="demoTranscript" lang="fr">Touchez « Écouter » pour entendre la carte.</p>
         <div class="demo-actions" role="group" aria-label="Questions à poser">
@@ -108,7 +115,7 @@
     </section>
 
     <section class="section menu-section" id="carte">
-      <div class="section-head"><h2>La carte, en images et en voix.</h2><p>Huit plats de démonstration. Filtrez selon vos envies, écoutez chaque fiche et composez votre sélection.</p></div>
+      <div class="section-head"><h2>La carte, en images et en voix.</h2><p>Quinze plats de démonstration. Filtrez selon vos envies, écoutez chaque fiche et composez votre sélection.</p></div>
       <div class="filters" aria-label="Filtres de la carte">
         <div class="filter-cats" role="group" aria-label="Catégorie"><button type="button" class="filter-chip is-active" data-category="Tout">Tout</button><button type="button" class="filter-chip" data-category="Entrées">Entrées</button><button type="button" class="filter-chip" data-category="Plats">Plats</button><button type="button" class="filter-chip" data-category="Desserts">Desserts</button><button type="button" class="filter-chip" data-category="Boissons">Boissons</button></div>
         <div class="filter-selects">
@@ -148,18 +155,9 @@
       </div>
     </section>
 
-    <section class="section a-voir" id="a-voir">
+    <section class="section a-voir" id="a-voir" hidden>
       <div class="section-head"><h2>Regardez ce que vous pourriez avoir.</h2></div>
-      <p class="a-voir-lede">Sept plats réels, détourés et présentés sous leur meilleur angle. Touchez et inclinez chaque assiette du doigt.</p><div class="a-voir-rail" role="list">
-        <figure class="a-voir-item" role="listitem"><div class="a-voir-card"><img src="assets/img/showcase/burrata_salade.webp" alt="Burrata, tomates et pesto" loading="lazy" decoding="async"><figcaption>Burrata, tomates &amp; pesto<span>Entrée</span></figcaption></div></figure>
-        <figure class="a-voir-item" role="listitem"><div class="a-voir-card"><img src="assets/img/showcase/boeuf_grille.webp" alt="Bœuf grillé, brocolini et patate douce" loading="lazy" decoding="async"><figcaption>Bœuf grillé, brocolini &amp; patate douce<span>Plat</span></figcaption></div></figure>
-        <figure class="a-voir-item" role="listitem"><div class="a-voir-card"><img src="assets/img/showcase/croissants_garnis.webp" alt="Croissants garnis" loading="lazy" decoding="async"><figcaption>Croissants garnis<span>Douceur</span></figcaption></div></figure>
-        <figure class="a-voir-item" role="listitem"><div class="a-voir-card"><img src="assets/img/showcase/matcha_glace.webp" alt="Matcha glacé" loading="lazy" decoding="async"><figcaption>Matcha glacé<span>Boisson</span></figcaption></div></figure>
-        <figure class="a-voir-item" role="listitem"><div class="a-voir-card"><img src="assets/img/showcase/millefeuille_fraises.webp" alt="Mille-feuille aux fraises" loading="lazy" decoding="async"><figcaption>Mille-feuille aux fraises<span>Dessert</span></figcaption></div></figure>
-        <figure class="a-voir-item" role="listitem"><div class="a-voir-card"><img src="assets/img/showcase/volaille_champignons.webp" alt="Volaille aux champignons" loading="lazy" decoding="async"><figcaption>Volaille aux champignons<span>Plat</span></figcaption></div></figure>
-        <figure class="a-voir-item" role="listitem"><div class="a-voir-card"><img src="assets/img/showcase/brownie_glace.webp" alt="Brownie et glace vanille" loading="lazy" decoding="async"><figcaption>Brownie &amp; glace vanille<span>Dessert</span></figcaption></div></figure>
-      </div>
-      <p class="a-voir-note">Photos réelles · fond transparent · qualité originale</p>
+      <!-- Contenu à venir -->
     </section>
 
     <section class="section faq" id="faq">
@@ -209,7 +207,7 @@
       <p>Le menu de restaurant qui accompagne chaque table.</p>
       <nav class="footer-links" aria-label="Liens de pied de page"><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><button type="button" id="cookieSettings">Cookies</button><a href="proprietaire.html">Espace propriétaire</a><a href="menu-imprimable.html">Version imprimable</a></nav>
       <p class="footer-small">Photos : Unsplash. Voix : ElevenLabs. Démonstration : restaurant fictif Le Petit Comptoir.</p>
-      <p class="footer-small">Dernière mise à jour : <time datetime="2027-01-01">1<sup>er</sup> janvier 2027</time>.</p>
+      <p class="footer-small">Dernière mise à jour : <time datetime="2027-01-01">1er janvier 2027</time>.</p>
     </div>
   </footer>
 
