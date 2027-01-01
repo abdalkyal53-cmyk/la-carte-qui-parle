@@ -6,6 +6,8 @@ on:
     paths:
       - 'la-carte-qui-parle-site-final.zip'
       - '.github/workflows/pages.yml'
+      - 'models/**'
+      - 'overlay/**'
   workflow_dispatch:
 
 permissions:
@@ -32,7 +34,10 @@ jobs:
           mkdir -p dist
           unzip -q la-carte-qui-parle-site-final.zip -d dist
           rm -f dist/la-carte-qui-parle-site-final.zip
+          if [ -d overlay ]; then cp -R overlay/. dist/site/; fi
+          if [ -d models ]; then mkdir -p dist/site/models && cp -R models/. dist/site/models/; fi
           test -f dist/site/index.html
+          test -f dist/site/vendor/model-viewer.min.js
       - name: Configurer Pages
         uses: actions/configure-pages@v5
       - name: Envoyer l'artefact
