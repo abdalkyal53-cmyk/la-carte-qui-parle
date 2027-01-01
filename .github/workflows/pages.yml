@@ -34,7 +34,7 @@ jobs:
           mkdir -p dist
           unzip -q la-carte-qui-parle-site-final.zip -d dist
           rm -f dist/la-carte-qui-parle-site-final.zip
-          if [ -d overlay ]; then cp -R overlay/. dist/site/; fi
+          if [ -d overlay/site ]; then cp -R overlay/site/. dist/site/; elif [ -d overlay ]; then cp -R overlay/. dist/site/; fi
           if [ -d models ]; then mkdir -p dist/site/models && cp -R models/. dist/site/models/; fi
           test -f dist/site/index.html
           test -f dist/site/vendor/model-viewer.min.js
